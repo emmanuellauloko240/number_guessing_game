@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="game-container">
+
+        <h1>🏆 Leaderboard</h1>
+
+        <p class="subtitle">The top players and their highest scores!</p>
+
+        {% if players %}
+
+            {% for player in players %}
+
+                <div class="leaderboard-player">
+
+                    {% if loop.index == 1 %}
+                        <h2>🥇 {{ player['player_name'] }}</h2>
+                    {% elif loop.index == 2 %}
+                        <h2>🥈 {{ player['player_name'] }}</h2>
+                    {% elif loop.index == 3 %}
+                        <h2>🥉 {{ player['player_name'] }}</h2>
+                    {% else %}
+                        <h2>{{ loop.index }}. {{ player['player_name'] }}</h2>
+                    {% endif %}
+
+                    <p>Score: {{ player['highest_score'] }}</p>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No players yet. Be the first to play!</p>
+
+        {% endif %}
+
+        <a href="/guess-game">
+            <button type="button">Back to Game 🎮</button>
+        </a>
+
+    </div>
+
+</body>
+
+</html>

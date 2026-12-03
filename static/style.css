@@ -1,77 +1,148 @@
-h1{
-    /* color:blue; */
+
+/* General page styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    text-align: center;
+    padding: 40px 16px;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffb347, #ff8c00);
+    min-height: 100vh;
+    color: #1e293b;
+}
+
+/* Main headings */
+h1 {
     color: darkblue;
     font-size: 40px;
     margin-bottom: 20px;
     letter-spacing: 1px;
 }
-body{
-    text-align: center;
-    padding: 40px;
-    font-family: Arial, sans-serif;
-    background-color: orange;
-}
-button{
-    background-color: grey;
-    border-radius: 8px;
-    padding: 10px 16px;
-    color: white;
-    border: none;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-    font-weight: 600;
-}
-form + form {
-    margin-top: 15px;
-}
-input{
-    margin-right: 15px;
-    padding: 8px;
-    border-radius: 6px;
-    border: 1px solid #ccc;
-    width: 180px;
-    font-size: 16px;
-    outline: none;
-}
-input:focus {
-    border-color: darkblue;
-    box-shadow: 0 0 5px rgba(0, 0, 139, 0.3);
-}
-.message{
-    margin-top: 15px;
-    font-size: 20px;
-    margin-bottom: 20px;
+
+h2 {
+    color: #1e3a8a;
 }
 
-button:hover{
-    background-color: #555;
-    transform: translateY(-2px);
-}
-.game-container{
+/* Game and leaderboard containers */
+.game-container {
     max-width: 500px;
-    margin: 0 auto;
     width: 100%;
-    background-color: white;
-    border-radius: 12px;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-    border: 1px solid gray;
-    box-sizing: border-box;
-    transition: box-shadow 0.3s ease;
     margin: 40px auto;
     padding: 30px;
-
-    
+    background-color: white;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
+
 .game-container:hover {
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
 }
 
-.subtitle{
+/* Subtitle */
+.subtitle {
     color: #64748b;
     font-weight: 600;
     margin-bottom: 25px;
     line-height: 1.6;
 }
+
+/* Messages */
+.message {
+    margin-top: 15px;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #1d4ed8;
+}
+
+/* Inputs and dropdowns */
+input,
+select {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 16px;
+    outline: none;
+    margin: 8px 0;
+    max-width: 100%;
+}
+
+input {
+    width: 180px;
+}
+
+select {
+    background-color: white;
+    cursor: pointer;
+}
+
+input:focus,
+select:focus {
+    border-color: darkblue;
+    box-shadow: 0 0 5px rgba(0, 0, 139, 0.3);
+}
+
+/* Buttons */
+button {
+    background-color: #1e3a8a;
+    border-radius: 8px;
+    padding: 12px 18px;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+button:hover {
+    background-color: #1e40af;
+    transform: translateY(-2px);
+}
+
+form button {
+    margin-top: 10px;
+}
+
+form + form {
+    margin-top: 15px;
+}
+
+/* Links */
+a {
+    text-decoration: none;
+}
+
+/* Leaderboard entries */
+.leaderboard-player {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.leaderboard-player:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.08);
+}
+
+.leaderboard-player h2 {
+    margin-bottom: 8px;
+}
+
+.leaderboard-player p {
+    font-weight: 600;
+    color: #475569;
+}
+
+/* Mobile responsiveness */
 @media (max-width: 600px) {
     body {
         padding: 12px;
@@ -94,21 +165,22 @@ button:hover{
 
     input {
         width: 100%;
-        box-sizing: border-box;
-        margin: 0 0 12px;
+        margin: 8px 0;
         padding: 12px;
         font-size: 18px;
+    }
+
+    select {
+        width: 100%;
     }
 
     button {
         padding: 12px 18px;
         font-size: 16px;
+        max-width: 100%;
     }
 
     .message {
-        font-size: 20px;
+        font-size: 18px;
     }
-}
-form button {
-    margin-top: 10px;
 }

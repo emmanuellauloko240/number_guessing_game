@@ -2,6 +2,7 @@
 import random
 import os
 from flask import Flask, render_template, request, session
+from database import create_table, save_score, get_leaderboard
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-key-change-later")
@@ -17,6 +18,9 @@ DIFFICULTY_POINTS = {
     "Medium": 200,
     "Hard": 300
 }
+
+# Create the database table
+create_table()
 
 
 @app.route("/guess-game", methods=["GET", "POST"])
@@ -112,6 +116,12 @@ def music_home():
                         session["round_points"] = base_points + bonus_points
                         session["total_score"] += session["round_points"]
 
+                        # Save the player's highest score
+                        save_score(
+                            session["player_name"],
+                            session["total_score"]
+                        )
+
                     elif session["guess_count"] >= 7:
                         message = (
                             f"You used all 7 attempts! "
@@ -146,5 +156,14 @@ def music_home():
     )
 
 
+@app.route("/leaderboard")
+def leaderboard():
+    players = get_leaderboard()
+
+    return render_template(
+        "leaderboard.html",
+        players=players
+    )
+    
 if __name__ == "__main__":
     app.run(debug=True)
