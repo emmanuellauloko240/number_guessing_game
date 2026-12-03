@@ -6,9 +6,24 @@ from flask import Flask, render_template, request, session
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-key-change-later")
 
+DIFFICULTY_LEVELS = {
+    "Easy": 50,
+    "Medium": 100,
+    "Hard": 200
+}
+
+DIFFICULTY_POINTS = {
+    "Easy": 100,
+    "Medium": 200,
+    "Hard": 300
+}
+
 
 @app.route("/guess-game", methods=["GET", "POST"])
 def music_home():
+
+    if "difficulty" not in session:
+        session["difficulty"] = "Medium"
 
     if "secret_number" not in session:
         session["secret_number"] = random.randint(1, 100)
@@ -19,9 +34,14 @@ def music_home():
     if "game_over" not in session:
         session["game_over"] = False
 
+    if "total_score" not in session:
+        session["total_score"] = 0
+
+    if "round_points" not in session:
+        session["round_points"] = 0
+
     message = ""
     guess = ""
-    won = False
 
     if request.method == "POST":
 
@@ -29,33 +49,54 @@ def music_home():
             session.pop("player_name", None)
             session["guess_count"] = 0
             session["game_over"] = False
-            session["secret_number"] = random.randint(1, 100)
+            session["total_score"] = 0
+            session["round_points"] = 0
+
+        elif request.form.get("action") == "change_difficulty":
+            difficulty = request.form.get("difficulty")
+
+            if difficulty in DIFFICULTY_LEVELS:
+                session["difficulty"] = difficulty
+                maximum = DIFFICULTY_LEVELS[difficulty]
+                session["secret_number"] = random.randint(1, maximum)
+                session["guess_count"] = 0
+                session["game_over"] = False
+                session["round_points"] = 0
+                message = f"Difficulty changed to {difficulty}!"
 
         elif "player_name" in request.form:
             player_name = request.form.get("player_name", "").strip()
 
             if player_name:
                 session["player_name"] = player_name
-                session["secret_number"] = random.randint(1, 100)
                 session["guess_count"] = 0
                 session["game_over"] = False
+                session["round_points"] = 0
+
+                maximum = DIFFICULTY_LEVELS[session["difficulty"]]
+                session["secret_number"] = random.randint(1, maximum)
+
                 message = f"Welcome, {player_name}! Let's play 🎮"
 
         elif request.form.get("action") == "restart":
-            session["secret_number"] = random.randint(1, 100)
+            maximum = DIFFICULTY_LEVELS[session["difficulty"]]
+            session["secret_number"] = random.randint(1, maximum)
             session["guess_count"] = 0
             session["game_over"] = False
+            session["round_points"] = 0
             message = "New game started! Good luck 🤓"
 
         elif session["game_over"]:
             message = "Game over! Click Play Again 🎮"
 
         else:
+            maximum = DIFFICULTY_LEVELS[session["difficulty"]]
+
             try:
                 guess = int(request.form.get("guess", ""))
 
-                if guess < 1 or guess > 100:
-                    message = "Enter a number between 1 and 100."
+                if guess < 1 or guess > maximum:
+                    message = f"Enter a number between 1 and {maximum}."
 
                 else:
                     session["guess_count"] += 1
@@ -64,7 +105,12 @@ def music_home():
                     if guess == secret_number:
                         message = "Correct🥳"
                         session["game_over"] = True
-                        won = True
+
+                        base_points = DIFFICULTY_POINTS[session["difficulty"]]
+                        bonus_points = (7 - session["guess_count"]) * 10
+
+                        session["round_points"] = base_points + bonus_points
+                        session["total_score"] += session["round_points"]
 
                     elif session["guess_count"] >= 7:
                         message = (
@@ -92,7 +138,11 @@ def music_home():
         remaining_attempts=remaining_attempts,
         game_over=session["game_over"],
         player_name=session.get("player_name", ""),
-        won=won
+        won=session["round_points"] > 0,
+        difficulty=session["difficulty"],
+        maximum=DIFFICULTY_LEVELS[session["difficulty"]],
+        total_score=session["total_score"],
+        round_points=session["round_points"]
     )
 
 

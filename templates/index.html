@@ -36,10 +36,31 @@
 
             <h2>Welcome, {{ player_name }}! 🎮</h2>
 
+            <p>🏆 Total Score: {{ total_score }}</p>
+
+            {% if won %}
+            <p>🎉 You earned {{ round_points }} points!</p>
+            {% endif %}
+
             <p class="message">{{ message }}</p>
 
-            <p>Attempts used: {{ guess_count }}</p>
+            <p>Difficulty: {{ difficulty }}</p>
+            <p>Guess a number between 1 and {{ maximum }}</p>
 
+            <form method="POST" action="/guess-game">
+                <label for="difficulty">Change difficulty:</label>
+
+                <select name="difficulty" id="difficulty">
+                    <option value="Easy" {% if difficulty == "Easy" %}selected{% endif %}>Easy</option>
+                    <option value="Medium" {% if difficulty == "Medium" %}selected{% endif %}>Medium</option>
+                    <option value="Hard" {% if difficulty == "Hard" %}selected{% endif %}>Hard</option>
+                </select>
+
+                <input type="hidden" name="action" value="change_difficulty">
+                <button type="submit">Apply Difficulty</button>
+            </form>
+
+            <p>Attempts used: {{ guess_count }}</p>
             <p>Attempts left: {{ remaining_attempts }}</p>
 
             {% if won %}
@@ -53,7 +74,7 @@
                         type="number"
                         name="guess"
                         min="1"
-                        max="100"
+                        max="{{ maximum }}"
                         required
                         value="{{ guess }}"
                     >
