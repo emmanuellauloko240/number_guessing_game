@@ -21,11 +21,15 @@ def music_home():
 
     message = ""
     guess = ""
+    won = False
 
     if request.method == "POST":
 
         if request.form.get("action") == "change_player":
             session.pop("player_name", None)
+            session["guess_count"] = 0
+            session["game_over"] = False
+            session["secret_number"] = random.randint(1, 100)
 
         elif "player_name" in request.form:
             player_name = request.form.get("player_name", "").strip()
@@ -60,6 +64,7 @@ def music_home():
                     if guess == secret_number:
                         message = "Correct🥳"
                         session["game_over"] = True
+                        won = True
 
                     elif session["guess_count"] >= 7:
                         message = (
@@ -86,7 +91,8 @@ def music_home():
         guess_count=session["guess_count"],
         remaining_attempts=remaining_attempts,
         game_over=session["game_over"],
-        player_name=session.get("player_name", "")
+        player_name=session.get("player_name", ""),
+        won=won
     )
 
 
