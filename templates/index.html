@@ -16,38 +16,60 @@
 
         <p class="subtitle">Guess the secret number to win!🤓</p>
 
-        <p class="message">{{ message }}</p>
-
-        <p>Attempts used: {{ guess_count }}</p>
-
-        <p>Attempts left: {{ remaining_attempts }}</p>
-
-        {% if message == "Correct🥳" %}
-            <h2>🎉 You won! 🎉</h2>
-            <p>You guessed it in {{ guess_count }} tries🙃</p>
-        {% endif %}
-
-        {% if not game_over %}
+        {% if not player_name %}
             <form method="POST" action="/guess-game">
+                <label for="player_name">Enter your name:</label>
 
                 <input
-                    type="number"
-                    name="guess"
-                    min="1"
-                    max="100"
+                    type="text"
+                    id="player_name"
+                    name="player_name"
+                    placeholder="Your name"
                     required
-                    value="{{ guess }}"
                 >
 
-                <button type="submit">Guess</button>
-
+                <button type="submit">Start Game</button>
             </form>
-        {% endif %}
+        {% else %}
 
-        <form method="POST" action="/guess-game">
-            <input type="hidden" name="action" value="restart">
-            <button type="submit">Play Again 🎮</button>
-        </form>
+            <h2>Welcome, {{ player_name }}! 🎮</h2>
+
+            <p class="message">{{ message }}</p>
+
+            <p>Attempts used: {{ guess_count }}</p>
+
+            <p>Attempts left: {{ remaining_attempts }}</p>
+
+            {% if message == "Correct🥳" %}
+                <h2>🎉 Congratulations, {{ player_name }}! 🎉</h2>
+                <p>You guessed it in {{ guess_count }} tries🙃</p>
+            {% endif %}
+
+            {% if not game_over %}
+                <form method="POST" action="/guess-game">
+                    <input
+                        type="number"
+                        name="guess"
+                        min="1"
+                        max="100"
+                        required
+                        value="{{ guess }}"
+                    >
+
+                    <button type="submit">Guess</button>
+                </form>
+            {% endif %}
+
+            <form method="POST" action="/guess-game">
+                <input type="hidden" name="action" value="restart">
+                <button type="submit">Play Again 🎮</button>
+            </form>
+            <form method="POST" action="/guess-game">
+                <input type="hidden" name="action" value="change_player">
+                <button type="submit">Change Player</button>
+            </form>
+
+        {% endif %}
 
     </div>
 

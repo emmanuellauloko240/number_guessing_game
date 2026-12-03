@@ -10,7 +10,6 @@ app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-key-change-later")
 @app.route("/guess-game", methods=["GET", "POST"])
 def music_home():
 
-    # Initialize the game
     if "secret_number" not in session:
         session["secret_number"] = random.randint(1, 100)
 
@@ -25,14 +24,25 @@ def music_home():
 
     if request.method == "POST":
 
-        # Restart the game
-        if request.form.get("action") == "restart":
+        if request.form.get("action") == "change_player":
+            session.pop("player_name", None)
+
+        elif "player_name" in request.form:
+            player_name = request.form.get("player_name", "").strip()
+
+            if player_name:
+                session["player_name"] = player_name
+                session["secret_number"] = random.randint(1, 100)
+                session["guess_count"] = 0
+                session["game_over"] = False
+                message = f"Welcome, {player_name}! Let's play 🎮"
+
+        elif request.form.get("action") == "restart":
             session["secret_number"] = random.randint(1, 100)
             session["guess_count"] = 0
             session["game_over"] = False
             message = "New game started! Good luck 🤓"
 
-        # Prevent guesses after game over
         elif session["game_over"]:
             message = "Game over! Click Play Again 🎮"
 
@@ -67,7 +77,6 @@ def music_home():
             except ValueError:
                 message = "Please enter a valid number."
 
-    # Calculate attempts after processing the request
     remaining_attempts = 7 - session["guess_count"]
 
     return render_template(
@@ -76,7 +85,8 @@ def music_home():
         message=message,
         guess_count=session["guess_count"],
         remaining_attempts=remaining_attempts,
-        game_over=session["game_over"]
+        game_over=session["game_over"],
+        player_name=session.get("player_name", "")
     )
 
 

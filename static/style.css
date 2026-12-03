@@ -109,3 +109,6 @@ button:hover{
         font-size: 20px;
     }
 }
+form button {
+    margin-top: 10px;
+}
