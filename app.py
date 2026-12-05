@@ -6,6 +6,7 @@ from database import create_table, save_score, get_leaderboard
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-key-change-later")
+
 @app.route("/")
 def home():
     return redirect("/guess-game")
