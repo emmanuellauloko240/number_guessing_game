@@ -1,11 +1,14 @@
 
 import random
 import os
-from flask import Flask, render_template, request, session
+from flask import Flask, render_template, request, session, redirect
 from database import create_table, save_score, get_leaderboard
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-key-change-later")
+@app.route("/")
+def home():
+    return redirect("/guess-game")
 
 DIFFICULTY_LEVELS = {
     "Easy": 50,
